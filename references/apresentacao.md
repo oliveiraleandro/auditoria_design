@@ -2,9 +2,13 @@
 
 ## Princípios de produção
 
+A entrega na conversa é suficiente; não é necessário salvar um output. Não crie uma pasta de outputs nem persista o relatório ou seus artefatos por padrão. Arquivos auxiliares para renderização e inspeção podem ser temporários; salve entregáveis apenas quando solicitado pelo usuário.
+
 Use composição editorial clara, títulos com diagnósticos específicos, evidências recortadas, legendas e espaço para leitura. A paleta da peça pode orientar acentos do relatório sem prejudicar a fidelidade das amostras. Evite decorar gráficos com números inventados.
 
-O relatório deve conter visuais reais: paleta, esquema compositivo, mapa de peso visual, amostras tipográficas, diferencial semântico e gráfico dos quatro eixos. Use gráficos apropriados à evidência disponível; quando não houver dados, mostre ausência e explicação em vez de um valor fictício. Referências visuais externas pertinentes devem ser verificadas e creditadas. Na indisponibilidade delas, use detalhes da própria peça com essa limitação explícita.
+Preserve a riqueza visual com paleta, esquema compositivo, mapa de peso visual e amostras tipográficas conforme as evidências disponíveis. Pontuações, cartões dos quatro eixos, escalas semânticas e indicadores podem ser texto comum, tabelas ou componentes de interface; não exigem imagens geradas. Prefira esses formatos para reduzir a geração de imagens. Quando não houver dados, mostre ausência e explicação em vez de um valor fictício. Referências visuais externas pertinentes devem ser verificadas e creditadas. Na indisponibilidade delas, use detalhes da própria peça com essa limitação explícita.
+
+Imagens podem ser produzidas para anotações sobre a peça e propostas alternativas, quando contribuírem para a análise. Identifique claramente a captura original, a anotação e a proposta; uma proposta gerada não é evidência do objeto auditado. Não acione geração de imagens apenas para desenhar números, barras, cartões ou escalas.
 
 Não dependa de carrosséis ou sintaxes privadas. SVG/HTML, PNG e recursos nativos do ambiente são alternativas. Renderize e inspecione o resultado quando produzir um arquivo. Verifique textos cortados, legendas, cores, escalas e a correspondência das anotações com o original. Preserve imagens originais e diferencie overlays e propostas. Não recrie logotipos ou fontes com substitutos e os apresente como originais: prefira recortes da peça.
 
@@ -12,7 +16,7 @@ Não dependa de carrosséis ou sintaxes privadas. SVG/HTML, PNG e recursos nativ
 
 ### 1. Diagnóstico geral
 
-Identifique objeto, amostra, data e método 1.0. Abra com uma tese estética sustentada por evidências, qualidades e tensões centrais. Mostre quatro cartões independentes para os eixos, com notas ou indisponibilidade, confiança e cobertura. Rotule a avaliação como heurística estruturada.
+Identifique objeto, amostra, data, método 1.0 e modelo efetivamente utilizado, com a fonte de confirmação e eventuais etapas executadas por modelos diferentes. Siga o protocolo de identificação da metodologia; se não verificável, declare essa limitação no campo do modelo. Abra com uma tese estética sustentada por evidências, qualidades e tensões centrais. Mostre os quatro eixos em texto, tabela ou cartões de interface, com notas ou indisponibilidade, confiança e cobertura; não é necessário gerar imagens dos cartões. Rotule a avaliação como heurística estruturada.
 
 ### 2. Classificação da linguagem visual
 
@@ -40,13 +44,13 @@ Monte prancha de detalhes com formas, ícones, enquadramentos, texturas, sombras
 
 ### 8. Perfil de personalidade por diferencial semântico
 
-Use escalas bipolares 0–100 com orientação fixa e marcas em 0, 25, 50, 75 e 100. Pares-base: contido–expressivo; geométrico–orgânico; sóbrio–lúdico; impessoal–afetivo; austero–ornamental; industrial–artesanal. Escolha posições nesses marcos, justificadas com traços visuais. Indique “interpretação estética, sem juízo de qualidade”. 50 pode significar posição intermediária; coexistência de polos deve ser descrita, não escondida na média. Falta de evidência é N/O, não 50.
+Use escalas bipolares 0–100 em texto, tabela ou elementos de interface, com orientação fixa e marcas em 0, 25, 50, 75 e 100. Em texto ou tabela, informe os polos e a posição numérica; não é necessário gerar uma imagem da escala. Pares-base: contido–expressivo; geométrico–orgânico; sóbrio–lúdico; impessoal–afetivo; austero–ornamental; industrial–artesanal. Escolha posições nesses marcos, justificadas com traços visuais. Indique “interpretação estética, sem juízo de qualidade”. 50 pode significar posição intermediária; coexistência de polos deve ser descrita, não escondida na média. Falta de evidência é N/O, não 50.
 
 Acrescente pares específicos somente quando úteis e explique sua definição. Em comparações recorrentes, preserve pares e orientação; apresente adições separadamente. Nenhum polo é superior. Não trate perfil como pesquisa com usuários ou mensuração psicológica.
 
 ### 9. Originalidade e contemporaneidade
 
-Apresente separadamente notas, critérios, corpus e limites. Diferencie originalidade da marca, da composição e da combinação dos recursos. Use um gráfico de posição com eixos explícitos, por exemplo identidade estética × contemporaneidade, se ambos tiverem nota. Rotule como posicionamento interpretativo; não invente coordenadas para notas ausentes. Não associe convencional a mal executado, nem recente a superior.
+Apresente separadamente notas, critérios, corpus e limites. Diferencie originalidade da marca, da composição e da combinação dos recursos. Apresente o posicionamento em texto ou tabela; opcionalmente, use um gráfico de interface com eixos explícitos, por exemplo identidade estética × contemporaneidade, se ambos tiverem nota. Não gere uma imagem apenas para esse indicador. Rotule como posicionamento interpretativo; não invente coordenadas para notas ausentes. Não associe convencional a mal executado, nem recente a superior.
 
 ### 10. Recomendações de evolução visual
 
@@ -54,8 +58,8 @@ Priorize alterações pela contribuição visual, com evidência, ação especí
 
 ### 11. Pontuação consolidada
 
-Use barras horizontais independentes de 0 a 100 para os quatro eixos, com mesmo comprimento de escala, valor e confiança. Não una os eixos numa área total de radar ou média geral. Mostre tabela das 16 dimensões, incluindo contemporaneidade descritiva, evidência, confiança e N/A/N/O. Inclua cobertura, pesos, critérios e memória de cálculo suficientes para reproduzir notas. Em séries, declare amostra e mostre variação entre unidades.
+Apresente os quatro eixos em texto, tabela ou barras de interface independentes de 0 a 100, com valor e confiança. Se usar barras, mantenha o mesmo comprimento de escala. Não é necessário gerar imagens para apresentar pontuações. Não una os eixos numa área total de radar ou média geral. Mostre tabela das 16 dimensões, incluindo contemporaneidade descritiva, evidência, confiança e N/A/N/O. Inclua cobertura, pesos, critérios e memória de cálculo suficientes para reproduzir notas. Em séries, declare amostra e mostre variação entre unidades.
 
 ### 12. Limitações da avaliação
 
-Liste limites específicos: área não capturada, ausência de CSS/fontes, reprodução cromática, corpus insuficiente, estados não vistos, briefing ausente ou versão desconhecida. Distinga o que foi observado, medido, estimado e não avaliado. Informe a ausência de calibração experimental da v1.0. Não alegue revisão do sistema inteiro a partir de uma única peça.
+Liste limites específicos: área não capturada, ausência de CSS/fontes, reprodução cromática, corpus insuficiente, estados não vistos, briefing ausente ou versão desconhecida. Distinga o que foi observado, medido, estimado e não avaliado. Inclua eventual impossibilidade de confirmar o modelo ou sua variante exata. Informe a ausência de calibração experimental da v1.0. Não alegue revisão do sistema inteiro a partir de uma única peça.

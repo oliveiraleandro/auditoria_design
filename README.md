@@ -53,8 +53,7 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 └── references/
     ├── metodologia.md
     ├── criterios-avaliacao.md
-    ├── apresentacao.md
-    └── referencia-mocoto.md
+    └── apresentacao.md
 ```
 
 | Arquivo | Conteúdo |
@@ -63,7 +62,6 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 | [Metodologia](references/metodologia.md) | Amostragem, evidências, medições e comparabilidade |
 | [Critérios de avaliação](references/criterios-avaliacao.md) | Rubricas, faixas, cálculos, pesos e tratamento de dados ausentes |
 | [Apresentação](references/apresentacao.md) | Estrutura do relatório e orientações para os recursos gráficos |
-| [Referência Mocotó](references/referencia-mocoto.md) | Origem da abordagem, elementos preservados e limites da referência |
 | [Metadados de interface](agents/openai.yaml) | Nome e descrição exibidos no ambiente |
 
 ## Relatório produzido
@@ -81,7 +79,9 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 11. Pontuação consolidada.
 12. Limitações da avaliação.
 
-A apresentação inclui diagramas, amostras cromáticas, recortes, escalas e gráficos conforme as evidências disponíveis. O mapa de peso visual é interpretativo: não representa eye tracking ou probabilidade de atenção.
+Cada relatório identifica o modelo que efetivamente executou a auditoria, com base nos metadados disponíveis. Quando essa identificação não puder ser verificada, o relatório declara a limitação, sem substituir o modelo executado pelo solicitado ou pelo nome do aplicativo.
+
+A apresentação inclui diagramas, amostras cromáticas e recortes conforme as evidências disponíveis. Pontuações, escalas e indicadores são apresentados preferencialmente em texto, tabelas ou elementos de interface, sem necessidade de gerar imagens. Imagens podem ser produzidas para anotações sobre a peça e propostas alternativas. O mapa de peso visual é interpretativo: não representa eye tracking ou probabilidade de atenção.
 
 ## Pontuação e limites
 
@@ -89,8 +89,6 @@ As notas de 0 a 100 seguem critérios documentados e distinguem observações ve
 
 A versão 1.0 é uma rubrica heurística inicial, sem calibração experimental. Originalidade, contemporaneidade e preferência pessoal não substituem qualidade formal. Comparações recorrentes devem preservar a versão metodológica, os critérios e condições equivalentes de observação.
 
-## Origem e versionamento
-
-A skill deriva da estrutura metodológica e de apresentação de uma auditoria visual do website Mocotó. A referência orienta o método, sem impor sua linguagem estética às demais peças.
+## Versionamento
 
 A versão está registrada em `metadata.version` no [SKILL.md](SKILL.md). Alterações futuras nas rubricas, pesos ou âncoras de avaliação devem atualizar a versão e explicitar seu efeito sobre a comparabilidade dos resultados.

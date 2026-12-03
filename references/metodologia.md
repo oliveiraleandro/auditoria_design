@@ -1,5 +1,13 @@
 # Metodologia — versão 1.0
 
+## Identificação da execução
+
+No início de cada relatório, informe **Modelo efetivamente utilizado**, com o identificador exato disponibilizado por metadados confiáveis da execução ou pela resposta do serviço que realizou a auditoria. Registre também a fonte dessa identificação. Nome do aplicativo, modelo solicitado/configurado, nome comercial genérico e suposição do próprio agente não comprovam qual modelo efetivamente executou a análise.
+
+Se houver roteamento, fallback, troca de modelo ou participação de vários modelos, registre os modelos confirmados e suas etapas (análise visual, pontuação, síntese etc.). Identifique separadamente modelos usados apenas para gerar imagens; eles não são o modelo auditor. Não afirme que houve um único modelo quando as evidências da execução mostrarem múltiplos participantes.
+
+Se só houver um nome parcial confirmado, informe-o e explicite que a variante exata não foi exposta. Se não houver identificação verificável, preencha **“Modelo efetivamente utilizado: não verificável neste ambiente”** e explique a limitação. Não invente um identificador, não use o modelo solicitado como substituto e não omita o campo. Isso não impede a auditoria, mas limita a rastreabilidade e a comparação entre execuções.
+
 ## 1. Delimitar e observar
 
 Registre objeto, finalidade comunicativa conhecida, público/contexto quando fornecidos, meio, data, versão da peça, URLs/arquivos, superfícies e estados observados. Separe briefing declarado de intenção inferida. Não bloqueie uma leitura visual por falta de briefing: explicite a hipótese e limite o juízo de adequação à marca.
@@ -58,7 +66,7 @@ Defina o universo de comparação por meio, categoria, contexto cultural e perí
 
 Sem corpus documentado, originalidade pode receber avaliação **percebida, provisória**, explicitamente baseada na familiaridade do avaliador, com confiança baixa. Não publique percentil, “único”, pioneirismo ou alegação de cópia. Sem base suficiente até para isso, use não observável. Contemporaneidade requer referências datadas: sem elas, descreva a linguagem e deixe a nota como não observável. Consultas externas devem ser verificadas no momento da avaliação quando fizerem afirmações sobre o presente.
 
-Comparações recorrentes mantêm versão, rubricas, pesos, dimensões aplicáveis, amostra, viewport, recortes e procedimentos. Mudanças de instrumento/amostra exigem ressalva; compare também o subconjunto comum, sem reescrever retroativamente a nota original. Entre meios, compare os eixos e critérios comuns; não compare pixels absolutos ou imponha padrões de interfaces a cartazes. Dimensões ausentes não recebem zero.
+Comparações recorrentes mantêm versão, rubricas, pesos, dimensões aplicáveis, amostra, viewport, recortes e procedimentos. Registre também o modelo efetivamente utilizado em cada execução; mudanças ou identificação indisponível devem constar como limite de comparabilidade. Mudanças de instrumento/amostra exigem ressalva; compare também o subconjunto comum, sem reescrever retroativamente a nota original. Entre meios, compare os eixos e critérios comuns; não compare pixels absolutos ou imponha padrões de interfaces a cartazes. Dimensões ausentes não recebem zero.
 
 ## 6. Fechamento e calibração
 
