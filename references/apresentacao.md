@@ -1,0 +1,61 @@
+# Apresentação visual — versão 1.0
+
+## Princípios de produção
+
+Use composição editorial clara, títulos com diagnósticos específicos, evidências recortadas, legendas e espaço para leitura. A paleta da peça pode orientar acentos do relatório sem prejudicar a fidelidade das amostras. Evite decorar gráficos com números inventados.
+
+O relatório deve conter visuais reais: paleta, esquema compositivo, mapa de peso visual, amostras tipográficas, diferencial semântico e gráfico dos quatro eixos. Use gráficos apropriados à evidência disponível; quando não houver dados, mostre ausência e explicação em vez de um valor fictício. Referências visuais externas pertinentes devem ser verificadas e creditadas. Na indisponibilidade delas, use detalhes da própria peça com essa limitação explícita.
+
+Não dependa de carrosséis ou sintaxes privadas. SVG/HTML, PNG e recursos nativos do ambiente são alternativas. Renderize e inspecione o resultado quando produzir um arquivo. Verifique textos cortados, legendas, cores, escalas e a correspondência das anotações com o original. Preserve imagens originais e diferencie overlays e propostas. Não recrie logotipos ou fontes com substitutos e os apresente como originais: prefira recortes da peça.
+
+## Estrutura obrigatória
+
+### 1. Diagnóstico geral
+
+Identifique objeto, amostra, data e método 1.0. Abra com uma tese estética sustentada por evidências, qualidades e tensões centrais. Mostre quatro cartões independentes para os eixos, com notas ou indisponibilidade, confiança e cobertura. Rotule a avaliação como heurística estruturada.
+
+### 2. Classificação da linguagem visual
+
+Nomeie a linguagem e suas combinações sem impor uma categoria única. Apresente traço observado → associação estética → limite da interpretação. Use detalhes reais e, quando pertinentes, um pequeno painel de referências verificadas. Separe afinidade formal de influência comprovada. Cada referência deve trazer autor/projeto quando conhecido, fonte, data disponível e relação específica com a peça.
+
+### 3. Paleta cromática
+
+Mostre amostras acompanhadas de código, função, origem e condição: CSS verificado, pixel amostrado ou aproximação visual. Se apenas aproximada, identifique a amostra como estimativa sem atribuí-la à paleta oficial. Com medições, mostre proporções e denominador; sem elas, use amostras de mesma largura e não um gráfico percentual. Distinga cores da identidade de cores da fotografia. Discuta temperatura, saturação, valor e distribuição.
+
+### 4. Análise compositiva e estrutural
+
+Produza esquema ou overlay com massas, eixos, margens, alinhamentos e espaço negativo. Preserve a proporção do recorte quando mensurada; rotule reconstruções aproximadas. Examine composição, espaçamento e densidade, com tabela de medidas possíveis e suas condições. Explique como as relações sustentam ou enfraquecem a direção visual.
+
+### 5. Mapa interpretativo de peso visual
+
+Sobre a captura ou esquema, numere focos e marque dominância estimada em três níveis. Legenda obrigatória no próprio visual: **“Interpretação de peso visual; não é eye tracking nem probabilidade de atenção.”** Associe regiões a área, escala, contraste e complexidade. Evite mapa térmico contínuo ou setas de percurso ocular que sugiram medição comportamental. Eventuais vetores compositivos devem ser nomeados como tal.
+
+### 6. Análise tipográfica
+
+Mostre recortes reais do logotipo, títulos e texto conforme presentes. Liste famílias confirmadas ou categorias percebidas, pesos, tamanhos e relações. Use régua de escalas apenas com dados medidos; caso contrário, comparação qualitativa. Diferencie expressividade, articulação formal e coerência entre registros. Fontes de exemplo/substitutas precisam de rótulo explícito.
+
+### 7. Geometria, imagética e materialidade
+
+Monte prancha de detalhes com formas, ícones, enquadramentos, texturas, sombras ou planura. Relacione acabamento e integração ao conjunto. Inclua iconografia mesmo para registrar N/A. Não equipare abundância de efeitos ou fotografias à qualidade.
+
+### 8. Perfil de personalidade por diferencial semântico
+
+Use escalas bipolares 0–100 com orientação fixa e marcas em 0, 25, 50, 75 e 100. Pares-base: contido–expressivo; geométrico–orgânico; sóbrio–lúdico; impessoal–afetivo; austero–ornamental; industrial–artesanal. Escolha posições nesses marcos, justificadas com traços visuais. Indique “interpretação estética, sem juízo de qualidade”. 50 pode significar posição intermediária; coexistência de polos deve ser descrita, não escondida na média. Falta de evidência é N/O, não 50.
+
+Acrescente pares específicos somente quando úteis e explique sua definição. Em comparações recorrentes, preserve pares e orientação; apresente adições separadamente. Nenhum polo é superior. Não trate perfil como pesquisa com usuários ou mensuração psicológica.
+
+### 9. Originalidade e contemporaneidade
+
+Apresente separadamente notas, critérios, corpus e limites. Diferencie originalidade da marca, da composição e da combinação dos recursos. Use um gráfico de posição com eixos explícitos, por exemplo identidade estética × contemporaneidade, se ambos tiverem nota. Rotule como posicionamento interpretativo; não invente coordenadas para notas ausentes. Não associe convencional a mal executado, nem recente a superior.
+
+### 10. Recomendações de evolução visual
+
+Priorize alterações pela contribuição visual, com evidência, ação específica, efeito esperado e identidade a preservar. Ilustre com recortes anotados, esquemas de alternativas ou referências pertinentes. Propostas são hipóteses, nunca evidências do objeto atual. Evite impor uma transformação minimalista/contemporânea quando a peça pede evolução dentro da própria linguagem.
+
+### 11. Pontuação consolidada
+
+Use barras horizontais independentes de 0 a 100 para os quatro eixos, com mesmo comprimento de escala, valor e confiança. Não una os eixos numa área total de radar ou média geral. Mostre tabela das 16 dimensões, incluindo contemporaneidade descritiva, evidência, confiança e N/A/N/O. Inclua cobertura, pesos, critérios e memória de cálculo suficientes para reproduzir notas. Em séries, declare amostra e mostre variação entre unidades.
+
+### 12. Limitações da avaliação
+
+Liste limites específicos: área não capturada, ausência de CSS/fontes, reprodução cromática, corpus insuficiente, estados não vistos, briefing ausente ou versão desconhecida. Distinga o que foi observado, medido, estimado e não avaliado. Informe a ausência de calibração experimental da v1.0. Não alegue revisão do sistema inteiro a partir de uma única peça.
