@@ -1,8 +1,22 @@
-# Metodologia — versão 1.0
+# Metodologia — versão 1.1.1
 
 ## Identificação da execução
 
 No início de cada relatório, informe **Modelo efetivamente utilizado**, com o identificador exato disponibilizado por metadados confiáveis da execução ou pela resposta do serviço que realizou a auditoria. Registre também a fonte dessa identificação. Nome do aplicativo, modelo solicitado/configurado, nome comercial genérico e suposição do próprio agente não comprovam qual modelo efetivamente executou a análise.
+
+### Consulta verificável no Codex local
+
+Antes de concluir que o modelo é desconhecido, consulte os metadados disponíveis para o chat e o turno exatos da auditoria. Se houver acesso autorizado aos registros locais do Codex, localize somente o arquivo de sessão correspondente ao ID desse chat (por exemplo, pelo nome do arquivo em `$CODEX_HOME/sessions` ou `~/.codex/sessions`). Não use o arquivo mais recente de todo o computador nem consulte conversas alheias à auditoria. O ID do chat pode estar em `CODEX_THREAD_ID`; confirme o turno pelos metadados do chat.
+
+Use o helper, que lê apenas a identidade da sessão e registros `turn_context` e retorna somente metadados selecionados:
+
+```text
+python3 scripts/identificar_modelo.py /caminho/da/sessao.jsonl --thread-id ID_DO_CHAT --turn-id ID_DO_TURNO
+```
+
+O campo `turn_context.model` permite registrar **“Modelo registrado na execução local: <identificador>”**, com ID do turno e fonte. Esse registro é evidência do cliente; não comprova sozinho eventuais roteamentos internos do servidor. Quando houver resposta do serviço com identificação efetiva, registre-a separadamente e dê preferência a ela para essa afirmação. Não transforme o modelo de `config.toml`, o seletor do aplicativo ou a autodeclaração do agente em confirmação de execução.
+
+Se o helper não encontrar a sessão/turno ou o formato tiver mudado, mantenha a indisponibilidade explícita. Em ambientes sem logs acessíveis, como uma execução que só disponibilize a conversa, use os metadados que a plataforma realmente expuser; a skill não pode criar essa informação. Pode-se registrar separadamente “modelo selecionado/informado pelo usuário”, sem apresentá-lo como modelo efetivamente verificado.
 
 Se houver roteamento, fallback, troca de modelo ou participação de vários modelos, registre os modelos confirmados e suas etapas (análise visual, pontuação, síntese etc.). Identifique separadamente modelos usados apenas para gerar imagens; eles não são o modelo auditor. Não afirme que houve um único modelo quando as evidências da execução mostrarem múltiplos participantes.
 
@@ -60,16 +74,18 @@ Construa um **mapa interpretativo de peso visual** com regiões numeradas ou con
 
 Associe significados aos traços observados, com vocabulário como “sugere”, “evoca”, “pode remeter”. Não transforme associações culturais em universais ou provas de origem/autoria. Vincule referências históricas a fontes verificáveis; se indisponíveis, descreva a afinidade formal sem atribuição histórica.
 
-## 5. Originalidade, contemporaneidade e comparação
+## 5. Originalidade e comparação
 
 Defina o universo de comparação por meio, categoria, contexto cultural e período. Quando possível, consulte um conjunto diverso de referências pertinentes e cite fontes, datas e critério de seleção. Uma pequena amostra não representa todo o campo. Diferencie marca, composição e linguagem de elementos; uma marca singular pode ocupar uma estrutura convencional.
 
-Sem corpus documentado, originalidade pode receber avaliação **percebida, provisória**, explicitamente baseada na familiaridade do avaliador, com confiança baixa. Não publique percentil, “único”, pioneirismo ou alegação de cópia. Sem base suficiente até para isso, use não observável. Contemporaneidade requer referências datadas: sem elas, descreva a linguagem e deixe a nota como não observável. Consultas externas devem ser verificadas no momento da avaliação quando fizerem afirmações sobre o presente.
+Sem corpus documentado, originalidade pode receber avaliação **percebida, provisória**, explicitamente baseada na familiaridade do avaliador, com confiança baixa. Não publique percentil, “único”, pioneirismo ou alegação de cópia. Sem base suficiente até para isso, use não observável. Consultas externas devem ser verificadas no momento da avaliação quando fizerem afirmações sobre o presente.
 
 Comparações recorrentes mantêm versão, rubricas, pesos, dimensões aplicáveis, amostra, viewport, recortes e procedimentos. Registre também o modelo efetivamente utilizado em cada execução; mudanças ou identificação indisponível devem constar como limite de comparabilidade. Mudanças de instrumento/amostra exigem ressalva; compare também o subconjunto comum, sem reescrever retroativamente a nota original. Entre meios, compare os eixos e critérios comuns; não compare pixels absolutos ou imponha padrões de interfaces a cartazes. Dimensões ausentes não recebem zero.
+
+Na versão 1.1.1, contemporaneidade foi removida do escopo, inclusive como indicador não observável. A comparação com auditorias históricas v1.0 utiliza apenas as 15 dimensões comuns; os pesos e cálculos dos quatro eixos não mudaram. Não reescreva a versão nem as conclusões de auditorias antigas como se tivessem sido produzidas pela versão atual.
 
 ## 6. Fechamento e calibração
 
 Recomendações devem registrar evidência → alteração → efeito visual esperado → elemento identitário a preservar. Priorize impacto visual e abrangência; não prometa ganhos de conversão ou comportamento. Mostre propostas como hipóteses, distinguindo-as do original.
 
-Antes de entregar, confira escopo, fontes, contas, legendas, renderização e cobertura. Na reutilização, mantenha exemplos reais de decisões e divergências entre avaliadores quando houver. A v1.0 é uma rubrica inicial, sem calibração experimental. Qualquer futura alteração em pesos ou âncoras deve mudar a versão; não tratar pequenas diferenças como melhoria comprovada.
+Antes de entregar, confira escopo, fontes, contas, legendas, renderização e cobertura. Na reutilização, mantenha exemplos reais de decisões e divergências entre avaliadores quando houver. A v1.1.1 é uma rubrica inicial, sem calibração experimental. Qualquer futura alteração em pesos ou âncoras deve mudar a versão; não tratar pequenas diferenças como melhoria comprovada.
