@@ -66,6 +66,10 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 
 ## Relatório produzido
 
+O padrão de apresentação é Markdown renderizado na própria conversa: título principal, 12 seções com títulos de nível 2, negrito seletivo, legendas em itálico e separadores após as seções 1, 9 e 11. Tabelas organizam os quatro eixos, comparações, recomendações e as 15 dimensões; justificativas extensas ficam em prosa. O [guia de apresentação](references/apresentacao.md) detalha esse padrão. HTML/CSS fica reservado a entregas que precisem de controle de layout e possam ser renderizadas no ambiente.
+
+O padrão editorial foi aprovado em 5 de dezembro de 2026. Essa atualização de apresentação preserva a versão metodológica 1.1.1, suas rubricas e pesos. Demonstrações com dados fictícios são permitidas somente quando explicitamente solicitadas e identificadas como tal; não substituem evidências numa auditoria real.
+
 1. Diagnóstico geral.
 2. Classificação da linguagem visual.
 3. Paleta cromática.

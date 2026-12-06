@@ -12,6 +12,27 @@ Imagens podem ser produzidas para anotações sobre a peça e propostas alternat
 
 Não dependa de carrosséis ou sintaxes privadas. SVG/HTML, PNG e recursos nativos do ambiente são alternativas. Renderize e inspecione o resultado quando produzir um arquivo. Verifique textos cortados, legendas, cores, escalas e a correspondência das anotações com o original. Preserve imagens originais e diferencie overlays e propostas. Não recrie logotipos ou fontes com substitutos e os apresente como originais: prefira recortes da peça.
 
+## Hierarquia editorial na conversa
+
+Use Markdown renderizado como formato padrão para melhorar o próprio relatório na conversa. Reserve HTML/CSS para pedidos de arquivo, exportação ou controle de layout que o ambiente consiga renderizar; não entregue código HTML como se fosse uma página exibida. O tamanho exato das fontes depende do renderizador.
+
+- Abra com um título de nível 1 para o objeto e uma linha curta de contexto. Use títulos de nível 2 nas 12 seções e nível 3 apenas para subdivisões necessárias. Não substitua títulos por parágrafos inteiros em negrito.
+- Na seção 1, destaque a tese estética em uma frase em negrito. Apresente os quatro eixos em tabela com nota, leitura, confiança e cobertura; mantenha metadados em um bloco compacto separado. O leitor deve encontrar conclusão e limites sem percorrer toda a análise.
+- Use negrito para conclusões, notas e ações principais; texto regular para explicações e itálico para legendas breves. Não dependa de cores, emojis ou tipografia monoespaçada para hierarquia ou status.
+- Insira separadores horizontais entre macroblocos: após a seção 1, após a seção 9 e após a seção 11. Os títulos e espaços entre parágrafos separam as demais seções, evitando uma linha decorativa após cada fragmento.
+- Use tabelas para comparações, paleta, inventários, perfil semântico, recomendações e pontuação. Prefira até cinco colunas curtas. Mantenha justificativas longas fora das células; separe a memória de cálculo da tabela de leitura quando necessário. Não comprima todo o relatório em tabelas.
+- Nas recomendações, mostre prioridade, evidência, ação e efeito esperado; registre também o que preservar. Prioridade expressa contribuição visual, não gravidade de usabilidade.
+- Na seção 11, mantenha as 15 dimensões em uma tabela de consulta. Preserve os níveis por critério, confiança, cobertura e evidências em tabela auxiliar ou memória de cálculo legível; a apresentação não elimina rastreabilidade.
+- Combine prosa curta, tabelas e evidências visuais. Tabelas não substituem capturas, amostras ou diagramas necessários numa auditoria real. Não use barras feitas de caracteres para simular precisão ou cartões desalinhados.
+
+### Demonstração solicitada de formatação
+
+Quando o usuário pedir explicitamente um mock ou comparação de apresentação, use dados sintéticos identificados como **“Demonstração fictícia — não é uma auditoria”**. Essa exceção serve para testar o relatório, não para preencher lacunas de evidência numa auditoria real. Não visite ou avalie um novo objeto para esse fim.
+
+Mostre um trecho inicial, identifique problemas concretos de apresentação e reapresente os mesmos dados com a melhoria. Preserve notas, achados e escopo entre antes e depois. Diferencie dados inventados, cálculos derivados desses dados e campos sem aplicação. Não invente capturas, fontes, medições, confiança empírica ou identificação de modelo auditor. Se ilustrar uma memória de cálculo, siga as fórmulas reais. Evidências sintéticas podem usar IDs M01, M02 etc., sempre identificados como fictícios.
+
+Uma demonstração completa mantém as 12 seções e as 15 dimensões. Quando o pedido for somente um trecho, identifique-o como recorte de apresentação. Sem imagens reais, indique os lugares e funções dos visuais sem alegar que foram capturados ou inspecionados.
+
 ## Estrutura obrigatória
 
 ### 1. Diagnóstico geral
