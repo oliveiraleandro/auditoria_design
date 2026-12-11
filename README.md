@@ -2,6 +2,8 @@
 
 Skill no formato **Agent Skills** para auditorias recorrentes de design visual de websites, aplicativos web, aplicativos nativos e peças de comunicação visual.
 
+Esta skill foi construída com o **Codex**, também utilizado como ambiente de referência para sua execução.
+
 **Versão metodológica: 1.1.1** · **Identificador: `auditoria-de-design`**
 
 ## Escopo
@@ -23,7 +25,7 @@ Não há média geral que misture esses eixos. Personalidade visual é um indica
 
 ## Como usar
 
-Forneça uma URL acessível, capturas de tela, arquivos da peça ou outros materiais que permitam observar seu design. Em um ambiente com a skill instalada, solicite, por exemplo:
+Forneça uma URL acessível, capturas de tela, arquivos da peça ou outros materiais que permitam observar seu design. No Codex com a skill instalada, solicite, por exemplo:
 
 ```text
 Use $auditoria-de-design para analisar esta página.
@@ -35,6 +37,26 @@ os mesmos critérios e separando qualidade formal de originalidade.
 ```
 
 O alcance depende do material disponível. Uma captura permite analisar a superfície visível; múltiplas telas permitem examinar consistência entre aplicações; código e estilos podem complementar medições.
+
+## Ambiente de referência e compatibilidade
+
+A skill foi projetada tendo o **Codex como ambiente de referência**, com acesso a arquivos, inspeção de imagens e ferramentas para capturar ou renderizar as peças avaliadas. A instalação documentada, os metadados em `agents/openai.yaml` e o script de identificação do modelo atendem a esse ambiente.
+
+O núcleo da metodologia é portátil: `SKILL.md` e os arquivos em `references/` contêm instruções em Markdown, rubricas e fórmulas que não dependem de um modelo ou plugin específico. **Compatibilidade de formato não garante execução completa nem resultados idênticos em todas as ferramentas.**
+
+| Ambiente | Uso e condições |
+|---|---|
+| Codex | Ambiente de referência para a instalação e as integrações locais deste pacote. O alcance da auditoria depende das ferramentas e permissões disponíveis na sessão. |
+| Claude Code | Aceita o padrão Agent Skills. Preserve `SKILL.md` e suas referências e utilize a instalação e a invocação próprias do Claude Code, como `/auditoria-de-design`. Os recursos específicos do Codex não são necessários à análise. |
+| Claude no aplicativo/web | Oferece importação de skills personalizadas. Confira os requisitos atuais de empacotamento e metadados antes de importar; pode ser necessário adaptar o pacote. |
+| Outros agentes com suporte a Agent Skills | O núcleo pode ser reutilizado, conforme o suporte do agente a referências, imagens e ferramentas de execução. |
+| Chats sem suporte nativo a skills | As instruções e referências podem ser fornecidas como contexto, sem garantia de descoberta ou carregamento automático dos arquivos. |
+
+Consulte a documentação de [skills no Claude Code](https://code.claude.com/docs/en/skills) e de [skills personalizadas no Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills). Na documentação consultada, o Claude no aplicativo/web indica uma descrição de até 200 caracteres; a descrição atual deste pacote ultrapassa esse limite e deve ser revisada para essa importação. Esta documentação não representa validação de ponta a ponta da skill no Claude ou em outros agentes.
+
+Para realizar uma auditoria visual, o modelo ou agente precisa conseguir inspecionar as imagens reais da peça. O acesso a uma URL, por si só, não garante acesso à sua aparência renderizada. Capturas fornecidas pelo usuário podem suprir a ausência de navegador; medições, recortes, diagramas e renderização dependem das ferramentas disponíveis. Declare as limitações e não invente evidências ou medidas ausentes.
+
+A identificação exata do modelo também depende dos metadados expostos pela plataforma. Sua indisponibilidade não impede a auditoria, conforme a seção sobre o script opcional abaixo. Modelos diferentes podem produzir interpretações e notas diferentes mesmo com a mesma rubrica; comparações devem preservar versão metodológica, amostra e condições de observação, registrando as diferenças de execução.
 
 ## Instalação local no Codex
 
@@ -50,10 +72,12 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 ├── README.md
 ├── agents/
 │   └── openai.yaml
-└── references/
-    ├── metodologia.md
-    ├── criterios-avaliacao.md
-    └── apresentacao.md
+├── references/
+│   ├── metodologia.md
+│   ├── criterios-avaliacao.md
+│   └── apresentacao.md
+└── scripts/
+    └── identificar_modelo.py
 ```
 
 | Arquivo | Conteúdo |
@@ -63,6 +87,7 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 | [Critérios de avaliação](references/criterios-avaliacao.md) | Rubricas, faixas, cálculos, pesos e tratamento de dados ausentes |
 | [Apresentação](references/apresentacao.md) | Estrutura do relatório e orientações para os recursos gráficos |
 | [Metadados de interface](agents/openai.yaml) | Nome e descrição exibidos no ambiente |
+| [Identificação do modelo](scripts/identificar_modelo.py) | Script opcional para consultar metadados de uma execução local do Codex |
 
 ## Relatório produzido
 
@@ -97,7 +122,25 @@ A versão 1.1.1 é uma rubrica heurística inicial, sem calibração experimenta
 
 O cabeçalho de cada nova auditoria deve mostrar a versão realmente lida e a origem da skill. Se o aplicativo ainda fornecer uma versão anterior, reinicie o Codex, abra um novo chat e selecione novamente a skill. A [documentação de skills](https://learn.chatgpt.com/docs/build-skills) recomenda reiniciar quando uma atualização não aparece. Uma cópia anexada anteriormente à conversa não serve como comprovação da versão atual.
 
-No Codex local, o helper [identificar_modelo.py](scripts/identificar_modelo.py) extrai o modelo registrado para uma sessão e um turno explicitamente identificados. Ele não consulta configurações globais nem expõe mensagens. Modelo registrado pelo cliente e modelo confirmado pelo serviço são fontes distintas; o relatório informa qual delas está disponível.
+## Script opcional de identificação do modelo
+
+O [identificar_modelo.py](scripts/identificar_modelo.py) é um recurso auxiliar de rastreabilidade para o **Codex local**. **Ele não é necessário para executar a skill:** não analisa imagens, não calcula pontuações e não produz o relatório. Python só é necessário se esse script for utilizado; o núcleo textual da skill não depende dele.
+
+O script recebe o caminho de um arquivo de sessão JSONL e os IDs do chat e do turno. Confere a identidade da sessão, procura o campo `turn_context.model` do turno informado e retorna os metadados selecionados em JSON, incluindo o esforço de raciocínio quando registrado. Ele lê o arquivo indicado, sem consultar configurações globais, buscar outras conversas ou imprimir o conteúdo das mensagens. Se a sessão não corresponder ou não houver modelo registrado para o turno, retorna um erro.
+
+Com acesso autorizado ao registro da própria auditoria, execute a partir da raiz do pacote:
+
+```sh
+python3 scripts/identificar_modelo.py /caminho/da/sessao.jsonl --thread-id ID_DO_CHAT --turn-id ID_DO_TURNO
+```
+
+O resultado identifica o **modelo registrado pelo cliente**, sem comprovar eventuais roteamentos internos do servidor. Modelo registrado localmente e modelo confirmado pelo serviço são fontes distintas; o relatório informa qual delas está disponível. O procedimento completo está na [metodologia](references/metodologia.md).
+
+No Claude e em outros ambientes, use os metadados confiáveis que a própria plataforma disponibilizar; não é necessário reproduzir a consulta aos logs do Codex. Se o script, os registros ou uma identificação confiável não estiverem disponíveis, a auditoria pode prosseguir. Quando não for possível verificar o modelo por nenhuma fonte disponível, registre:
+
+> Modelo efetivamente utilizado: não verificável neste ambiente.
+
+Essa limitação afeta a rastreabilidade e a comparação entre execuções, mas não altera os critérios de avaliação.
 
 ## Versionamento
 
