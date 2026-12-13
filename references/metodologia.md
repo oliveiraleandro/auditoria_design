@@ -4,19 +4,7 @@
 
 No início de cada relatório, informe **Modelo efetivamente utilizado**, com o identificador exato disponibilizado por metadados confiáveis da execução ou pela resposta do serviço que realizou a auditoria. Registre também a fonte dessa identificação. Nome do aplicativo, modelo solicitado/configurado, nome comercial genérico e suposição do próprio agente não comprovam qual modelo efetivamente executou a análise.
 
-### Consulta verificável no Codex local
-
-Antes de concluir que o modelo é desconhecido, consulte os metadados disponíveis para o chat e o turno exatos da auditoria. Se houver acesso autorizado aos registros locais do Codex, localize somente o arquivo de sessão correspondente ao ID desse chat (por exemplo, pelo nome do arquivo em `$CODEX_HOME/sessions` ou `~/.codex/sessions`). Não use o arquivo mais recente de todo o computador nem consulte conversas alheias à auditoria. O ID do chat pode estar em `CODEX_THREAD_ID`; confirme o turno pelos metadados do chat.
-
-Use o helper, que lê apenas a identidade da sessão e registros `turn_context` e retorna somente metadados selecionados:
-
-```text
-python3 scripts/identificar_modelo.py /caminho/da/sessao.jsonl --thread-id ID_DO_CHAT --turn-id ID_DO_TURNO
-```
-
-O campo `turn_context.model` permite registrar **“Modelo registrado na execução local: <identificador>”**, com ID do turno e fonte. Esse registro é evidência do cliente; não comprova sozinho eventuais roteamentos internos do servidor. Quando houver resposta do serviço com identificação efetiva, registre-a separadamente e dê preferência a ela para essa afirmação. Não transforme o modelo de `config.toml`, o seletor do aplicativo ou a autodeclaração do agente em confirmação de execução.
-
-Se o helper não encontrar a sessão/turno ou o formato tiver mudado, mantenha a indisponibilidade explícita. Em ambientes sem logs acessíveis, como uma execução que só disponibilize a conversa, use os metadados que a plataforma realmente expuser; a skill não pode criar essa informação. Pode-se registrar separadamente “modelo selecionado/informado pelo usuário”, sem apresentá-lo como modelo efetivamente verificado.
+Use apenas os dados fornecidos diretamente pela plataforma para a execução atual. Não execute scripts nem consulte arquivos de sessão, históricos ou configurações locais para identificar o modelo. Se a plataforma não fornecer essa informação, prossiga com a auditoria e registre a limitação.
 
 Se houver roteamento, fallback, troca de modelo ou participação de vários modelos, registre os modelos confirmados e suas etapas (análise visual, pontuação, síntese etc.). Identifique separadamente modelos usados apenas para gerar imagens; eles não são o modelo auditor. Não afirme que houve um único modelo quando as evidências da execução mostrarem múltiplos participantes.
 

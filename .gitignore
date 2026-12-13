@@ -1,2 +1,29 @@
+# macOS
 .DS_Store
 .DS_Store?
+
+# Imagens em qualquer pasta, com extensões em maiúsculas ou minúsculas
+*.[pP][nN][gG]
+*.[aA][pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[jJ][pP][eE]
+*.[jJ][fF][iI][fF]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[aA][vV][iI][fF]
+*.[sS][vV][gG]
+*.[sS][vV][gG][zZ]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[iI][cC][oO]
+*.[iI][cC][nN][sS]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[jJ][xX][lL]
+*.[jJ][pP]2
+*.[pP][sS][dD]
+*.[dD][nN][gG]
+*.[rR][aA][wW]
+*.[eE][xX][rR]

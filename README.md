@@ -40,7 +40,7 @@ O alcance depende do material disponível. Uma captura permite analisar a superf
 
 ## Ambiente de referência e compatibilidade
 
-A skill foi projetada tendo o **Codex como ambiente de referência**, com acesso a arquivos, inspeção de imagens e ferramentas para capturar ou renderizar as peças avaliadas. A instalação documentada, os metadados em `agents/openai.yaml` e o script de identificação do modelo atendem a esse ambiente.
+A skill foi projetada tendo o **Codex como ambiente de referência**, com acesso a arquivos, inspeção de imagens e ferramentas para capturar ou renderizar as peças avaliadas. A instalação documentada e os metadados em `agents/openai.yaml` atendem a esse ambiente. A auditoria dispensa Python e scripts auxiliares.
 
 O núcleo da metodologia é portátil: `SKILL.md` e os arquivos em `references/` contêm instruções em Markdown, rubricas e fórmulas que não dependem de um modelo ou plugin específico. **Compatibilidade de formato não garante execução completa nem resultados idênticos em todas as ferramentas.**
 
@@ -56,7 +56,7 @@ Consulte a documentação de [skills no Claude Code](https://code.claude.com/doc
 
 Para realizar uma auditoria visual, o modelo ou agente precisa conseguir inspecionar as imagens reais da peça. O acesso a uma URL, por si só, não garante acesso à sua aparência renderizada. Capturas fornecidas pelo usuário podem suprir a ausência de navegador; medições, recortes, diagramas e renderização dependem das ferramentas disponíveis. Declare as limitações e não invente evidências ou medidas ausentes.
 
-A identificação exata do modelo também depende dos metadados expostos pela plataforma. Sua indisponibilidade não impede a auditoria, conforme a seção sobre o script opcional abaixo. Modelos diferentes podem produzir interpretações e notas diferentes mesmo com a mesma rubrica; comparações devem preservar versão metodológica, amostra e condições de observação, registrando as diferenças de execução.
+A identificação exata do modelo também depende dos metadados expostos pela plataforma. Sua indisponibilidade não impede a auditoria. Modelos diferentes podem produzir interpretações e notas diferentes mesmo com a mesma rubrica; comparações devem preservar versão metodológica, amostra e condições de observação, registrando as diferenças de execução.
 
 ## Instalação local no Codex
 
@@ -72,12 +72,10 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 ├── README.md
 ├── agents/
 │   └── openai.yaml
-├── references/
-│   ├── metodologia.md
-│   ├── criterios-avaliacao.md
-│   └── apresentacao.md
-└── scripts/
-    └── identificar_modelo.py
+└── references/
+    ├── metodologia.md
+    ├── criterios-avaliacao.md
+    └── apresentacao.md
 ```
 
 | Arquivo | Conteúdo |
@@ -87,7 +85,6 @@ A estrutura final deve conter `auditoria-de-design/SKILL.md`, acompanhado de `ag
 | [Critérios de avaliação](references/criterios-avaliacao.md) | Rubricas, faixas, cálculos, pesos e tratamento de dados ausentes |
 | [Apresentação](references/apresentacao.md) | Estrutura do relatório e orientações para os recursos gráficos |
 | [Metadados de interface](agents/openai.yaml) | Nome e descrição exibidos no ambiente |
-| [Identificação do modelo](scripts/identificar_modelo.py) | Script opcional para consultar metadados de uma execução local do Codex |
 
 ## Relatório produzido
 
@@ -122,29 +119,13 @@ A versão 1.1.1 é uma rubrica heurística inicial, sem calibração experimenta
 
 O cabeçalho de cada nova auditoria deve mostrar a versão realmente lida e a origem da skill. Se o aplicativo ainda fornecer uma versão anterior, reinicie o Codex, abra um novo chat e selecione novamente a skill. A [documentação de skills](https://learn.chatgpt.com/docs/build-skills) recomenda reiniciar quando uma atualização não aparece. Uma cópia anexada anteriormente à conversa não serve como comprovação da versão atual.
 
-## Script opcional de identificação do modelo
+## Identificação do modelo
 
-O [identificar_modelo.py](scripts/identificar_modelo.py) é um recurso auxiliar de rastreabilidade para o **Codex local**. **Ele não é necessário para executar a skill:** não analisa imagens, não calcula pontuações e não produz o relatório. Python só é necessário se esse script for utilizado; o núcleo textual da skill não depende dele.
-
-O script recebe o caminho de um arquivo de sessão JSONL e os IDs do chat e do turno. Confere a identidade da sessão, procura o campo `turn_context.model` do turno informado e retorna os metadados selecionados em JSON, incluindo o esforço de raciocínio quando registrado. Ele lê o arquivo indicado, sem consultar configurações globais, buscar outras conversas ou imprimir o conteúdo das mensagens. Se a sessão não corresponder ou não houver modelo registrado para o turno, retorna um erro.
-
-Com acesso autorizado ao registro da própria auditoria, execute a partir da raiz do pacote:
-
-```sh
-python3 scripts/identificar_modelo.py /caminho/da/sessao.jsonl --thread-id ID_DO_CHAT --turn-id ID_DO_TURNO
-```
-
-O resultado identifica o **modelo registrado pelo cliente**, sem comprovar eventuais roteamentos internos do servidor. Modelo registrado localmente e modelo confirmado pelo serviço são fontes distintas; o relatório informa qual delas está disponível. O procedimento completo está na [metodologia](references/metodologia.md).
-
-No Claude e em outros ambientes, use os metadados confiáveis que a própria plataforma disponibilizar; não é necessário reproduzir a consulta aos logs do Codex. Se o script, os registros ou uma identificação confiável não estiverem disponíveis, a auditoria pode prosseguir. Quando não for possível verificar o modelo por nenhuma fonte disponível, registre:
-
-> Modelo efetivamente utilizado: não verificável neste ambiente.
-
-Essa limitação afeta a rastreabilidade e a comparação entre execuções, mas não altera os critérios de avaliação.
+A skill usa apenas os metadados que a plataforma fornece diretamente para a execução atual. Não consulta arquivos de sessão ou configurações locais. Se não houver confirmação, a auditoria prossegue com a indicação “Modelo efetivamente utilizado: não verificável neste ambiente”.
 
 ## Versionamento
 
-A revisão **1.1.1** acrescenta conferência da versão carregada, consulta dos metadados locais de execução e revisão final das 15 dimensões. Não altera rubricas ou pesos. A remoção da dimensão ocorreu na versão **1.1**.
+A revisão **1.1.1** acrescenta conferência da versão carregada, identificação do modelo pelos metadados disponíveis e revisão final das 15 dimensões. Não altera rubricas ou pesos. A remoção da dimensão ocorreu na versão **1.1**.
 
 A versão **1.1** remove a avaliação de contemporaneidade por ausência de corpus adequado e passa de 16 para 15 dimensões. A seção 9 trata apenas de originalidade. Os quatro eixos, seus pesos e suas fórmulas permanecem iguais, pois o indicador removido não integrava esses cálculos.
 
